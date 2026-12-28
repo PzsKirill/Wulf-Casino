@@ -1,0 +1,528 @@
+@font-face {
+  font-family: WulfInter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: WulfInter;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: WulfInter;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: WulfInter;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/inter-800.woff2") format("woff2");
+}
+
+.wulf-lp {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  text-align: center;
+  font: 400 16px/19px WulfInter, sans-serif;
+  color: var(--wulf-text, white);
+  background: var(--wulf-base, #15121b);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  --wulf-top: max(16px, env(safe-area-inset-top));
+  --wulf-bottom: max(16px, env(safe-area-inset-bottom));
+  --wulf-gap: 40px;
+  --wulf-unit: 1px;
+  --wulf-side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.wulf-lp *, .wulf-lp *::before, .wulf-lp *::after { box-sizing: border-box; }
+.wulf-lp :is(h1,h2,p,button,dialog) { margin: 0; padding: 0; border: 0; }
+.wulf-lp img { display: block; user-select: none; }
+.wulf-lp button { background: none; color: inherit; font: inherit; cursor: pointer; }
+.wulf-lp button:disabled { cursor: default; }
+.wulf-lp [hidden] { display: none !important; }
+.wulf-lp :focus-visible { outline: 3px solid var(--wulf-gold); outline-offset: 3px; }
+.wulf-lp :is(.wulf-wheel, .wulf-card) { transition: opacity var(--wulf-reveal, 260ms) ease-out; }
+.wulf-lp[data-loading] :is(.wulf-wheel, .wulf-card) { opacity: 0; }
+
+.wulf-lp .wulf-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  position: relative;
+  background: radial-gradient(69.86% 50%, var(--wulf-glow),
+    rgba(var(--wulf-glow-rgb), .3) 38%, transparent);
+}
+.wulf-lp[data-state] .wulf-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--wulf-night-rgb), .9);
+  z-index: 1;
+}
+.wulf-lp .wulf-content {
+  width: min(474 * var(--wulf-unit), 100% - 2 * var(--wulf-side));
+  margin: 0 auto;
+  padding: var(--wulf-top) 0 16px;
+}
+.wulf-lp .wulf-logo { margin: auto; width: 122px; height: 51px; object-fit: contain; }
+.wulf-lp .wulf-title, .wulf-lp .wulf-status { font: 700 31px/37px WulfInter, sans-serif; }
+.wulf-lp .wulf-header .wulf-title { margin: 24px auto; }
+.wulf-lp .wulf-subtitle { color: var(--wulf-secondary); font-size: 20px; line-height: 24px; }
+.wulf-lp .wulf-offer {
+  color: var(--wulf-secondary);
+  margin: 8px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 28px;
+  white-space: nowrap;
+}
+.wulf-lp .wulf-currency { display: flex; align-items: center; gap: .25em; }
+.wulf-lp .wulf-currency img { width: 1.75em; height: 1.75em; margin-right: .25em; }
+.wulf-lp .wulf-plus { font-size: 1.125em; line-height: 22px; }
+.wulf-lp .wulf-game { position: relative; margin-top: var(--wulf-gap); }
+.wulf-lp .wulf-status {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 18px);
+  left: 50%;
+  width: min(288px, 100%);
+  transform: translateX(-50%);
+}
+.wulf-lp .wulf-game .wulf-offer { position: relative; z-index: 2; }
+.wulf-lp .wulf-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  width: min(324px, 100%);
+  min-height: 60px;
+  padding: 6px;
+  font: 700 20px/24px WulfInter, sans-serif;
+  color: var(--wulf-text);
+  background: var(--wulf-button);
+  border: 1px solid var(--wulf-border);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color .16s, transform .16s;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  .wulf-lp:not([data-theme="bright"]) .wulf-button:not(:disabled):hover { background: var(--wulf-hover); }
+}
+.wulf-lp .wulf-button:not(:disabled):active { transform: scale(.98); }
+.wulf-lp .wulf-dock { margin-top: auto; z-index: 3; }
+.wulf-lp[data-state="claimed-ready"] .wulf-dock {
+  position: sticky;
+  bottom: 0;
+  padding-top: 8px;
+  background: var(--wulf-night);
+}
+.wulf-lp .wulf-dock .wulf-button { width: min(324px, 100% - 2 * var(--wulf-side)); }
+.wulf-lp .wulf-dock .wulf-offer { margin: 0 auto 10px; }
+.wulf-lp .wulf-footer {
+  display: flex;
+  width: 100%;
+  padding: 16px var(--wulf-side) var(--wulf-bottom);
+  align-items: flex-end;
+  gap: 8px;
+  color: var(--wulf-footer);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: left;
+}
+.wulf-lp .wulf-notice { margin-right: auto; }
+.wulf-lp .wulf-terms { color: inherit; white-space: nowrap; line-height: 24px; text-decoration: underline; }
+.wulf-lp .wulf-age { width: 24px; height: 24px; }
+.wulf-lp:has(.wulf-dialog[open]) { overflow: hidden; }
+.wulf-lp .wulf-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: inherit;
+  --wulf-modal-bg: var(--wulf-base);
+  background: transparent;
+}
+.wulf-lp .wulf-dialog::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--wulf-modal-bg);
+  pointer-events: none;
+}
+.wulf-lp .wulf-dialog::backdrop { background: transparent; }
+.wulf-lp .wulf-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100%;
+  padding-top: var(--wulf-top);
+}
+.wulf-lp .wulf-panel {
+  width: min(358px, 100% - 2 * var(--wulf-side));
+  padding: 64px 16px 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(rgba(var(--wulf-glow-rgb), .3),
+    rgba(var(--wulf-glow-rgb), .1) 38%, transparent 68%) var(--wulf-base);
+  border: 1px solid rgba(var(--wulf-glow-rgb), .4);
+  border-radius: 32px;
+}
+.wulf-lp .wulf-dismiss { position: absolute; top: 16px; right: 16px; }
+.wulf-lp .wulf-close { width: 52px; height: 52px; }
+.wulf-lp .wulf-pack { width: 195px; height: 182px; }
+.wulf-lp .wulf-total { font-size: 41.73px; line-height: 42px; font-weight: 700; }
+.wulf-lp .wulf-label {
+  display: block;
+  margin-top: 5px;
+  font: 600 19.5px/30px WulfInter, sans-serif;
+  color: var(--wulf-label);
+}
+.wulf-lp .wulf-ticket {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 83px;
+  justify-content: center;
+  align-items: center;
+  gap: .22em;
+  color: var(--wulf-green);
+  background: radial-gradient(120% 95% at 50% 108%, rgba(var(--wulf-green-rgb), .34),
+    rgba(var(--wulf-green-rgb), .1) 55%, transparent) var(--wulf-ticket);
+  border: 1px solid var(--wulf-green);
+  border-radius: 26px;
+  box-shadow: inset 0 0 26px 1.3px rgba(var(--wulf-green-rgb), .14),
+    0 0 39px rgba(var(--wulf-green-rgb), .3);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+}
+.wulf-lp .wulf-ticket::before, .wulf-lp .wulf-ticket::after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--wulf-base);
+}
+.wulf-lp .wulf-ticket::before { left: -11px; border-right: 1px solid; }
+.wulf-lp .wulf-ticket::after { right: -11px; border-left: 1px solid; }
+.wulf-lp .wulf-green { width: 1.88em; margin-inline: .33em; }
+.wulf-lp .wulf-value { font-size: 1.333em; color: var(--wulf-amount); }
+.wulf-lp .wulf-badge {
+  font-size: 1.11em;
+  font-weight: 800;
+  padding-inline: .4em;
+  color: var(--wulf-text);
+  background: var(--wulf-badge);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-radius: 8px;
+}
+.wulf-lp .wulf-joining .wulf-offer { margin-top: 0; }
+.wulf-lp .wulf-signup { margin-top: 8px; color: var(--wulf-secondary); }
+.wulf-lp .wulf-confetti { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.wulf-lp .wulf-confetti > * { position: absolute; opacity: 0; }
+.wulf-lp .wulf-paper { height: 13px; border-radius: 2px; background: var(--wulf-gold); }
+.wulf-lp .wulf-flash {
+  width: 420px; height: 420px; margin: -210px;
+  background: radial-gradient(closest-side, #fff, #fff3ae99 40%, transparent);
+}
+.wulf-lp .wulf-dialog .wulf-confetti { z-index: 0; }
+.wulf-lp .wulf-overlay { position: relative; z-index: 1; }
+.wulf-lp[data-state="won"] .wulf-page::before {
+  background: rgba(var(--wulf-night-rgb), .6);
+  transition: background-color var(--wulf-highlight);
+}
+.wulf-lp[data-state="won"] .wulf-header :is(.wulf-subtitle, .wulf-offer) { opacity: 0; }
+.wulf-lp[data-state="won"][data-game="scratch"] .wulf-header .wulf-title { opacity: 0; }
+.wulf-lp[data-state="won"] .wulf-status { z-index: 5; }
+.wulf-lp .wulf-paper:nth-child(3n) { background: var(--wulf-green); }
+.wulf-lp .wulf-paper:nth-child(3n + 1) { background: var(--wulf-border); }
+
+@media (max-width: 389px) {
+  .wulf-lp .wulf-offer { font-size: min(16px, 4.07vw); }
+  .wulf-lp .wulf-ticket { font-size: min(18px, 4.55vw); }
+  .wulf-lp .wulf-joining .wulf-offer { font-size: min(16px, 4vw); }
+  .wulf-lp .wulf-panel { padding-inline: 10px; }
+  .wulf-lp .wulf-status { font-size: min(31px, 8vw); }
+}
+@media (min-width: 768px) {
+  .wulf-lp { --wulf-top: 40px; --wulf-gap: 16px; }
+  .wulf-lp .wulf-page {
+    background: radial-gradient(69.86% 50%, rgba(var(--wulf-glow-rgb), .3) 15.85%, transparent);
+  }
+  .wulf-lp .wulf-dialog { --wulf-modal-bg: var(--wulf-night); }
+  .wulf-lp .wulf-overlay { padding-top: 16px; }
+}
+/* Size the game column in layout pixels. The footer and dialog stay at 1:1. */
+@media (min-width: 768px) and (min-height: 801px) {
+  .wulf-lp .wulf-content {
+    --wulf-unit: min(1.395px, 0.17vh - 0.36px);
+    --wulf-gap: calc(16 * var(--wulf-unit));
+    padding: 0;
+    margin-top: auto;
+    font-size: calc(16 * var(--wulf-unit));
+  }
+  .wulf-lp .wulf-logo { width: 7.625em; height: 3.1875em; }
+  .wulf-lp .wulf-header .wulf-title, .wulf-lp .wulf-status {
+    font-size: calc(31 * var(--wulf-unit));
+    line-height: calc(37 * var(--wulf-unit));
+  }
+  .wulf-lp .wulf-header .wulf-title { margin-block: calc(24 * var(--wulf-unit)); }
+  .wulf-lp .wulf-status { width: calc(288 * var(--wulf-unit)); }
+  .wulf-lp .wulf-subtitle { font-size: 1.25em; line-height: 1.2; }
+  .wulf-lp .wulf-content .wulf-offer { margin-top: .5em; line-height: 1.2; }
+  .wulf-lp .wulf-content .wulf-plus { line-height: 1.2; }
+}
+@media (min-width: 1024px) and (min-height: 775px) {
+  .wulf-lp .wulf-overlay { justify-content: center; padding: 16px 0; }
+  .wulf-lp .wulf-overlay .wulf-footer { position: absolute; bottom: 0; }
+}
+@media (max-height: 760px) {
+  .wulf-lp { --wulf-gap: 16px; --wulf-top: max(12px, env(safe-area-inset-top)); }
+  .wulf-lp .wulf-header .wulf-title { margin-block: 12px; }
+  .wulf-lp:is([data-state="won"], [data-state="claimed-ready"]) .wulf-content {
+    flex: 1 0 auto;
+    display: grid;
+    align-content: center;
+  }
+  .wulf-lp:is([data-state="won"], [data-state="claimed-ready"]) .wulf-header { display: none; }
+  .wulf-lp:is([data-state="won"], [data-state="claimed-ready"]) .wulf-game { margin-top: 0; }
+  .wulf-lp:is([data-state="won"], [data-state="claimed-ready"]) .wulf-status {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 0 auto 8px;
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
+@media (max-height: 675px) {
+  .wulf-lp .wulf-content { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wulf-lp *, .wulf-lp *::before, .wulf-lp *::after { animation: none !important; transition: none !important; }
+}
+
+.wulf-lp[data-idle]:not([data-loading]) .wulf-spin {
+  animation: wulf-breathe var(--wulf-pulse) ease-in-out infinite;
+}
+@keyframes wulf-breathe {
+  0%, 74%, 100% { transform: scale(1); }
+  37% { transform: scale(1.026); }
+}
+@keyframes wulf-sweep {
+  0% { transform: translateX(-120%); }
+  21%, 100% { transform: translateX(120%); }
+}
+
+.wulf-lp .wulf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wulf-lp .wulf-dialog[open]::before { animation: wulf-fade-in var(--wulf-panelIn) ease-out; }
+.wulf-lp .wulf-dialog[open] .wulf-panel { animation: wulf-rise var(--wulf-panelIn) ease-out; }
+.wulf-lp .wulf-dialog[open] .wulf-pack {
+  animation: wulf-unfold var(--wulf-panelIn) var(--wulf-packDelay) ease-out backwards;
+}
+.wulf-lp .wulf-dialog[open] .wulf-total {
+  animation: wulf-unfold var(--wulf-accent) var(--wulf-countDelay) ease-out backwards;
+}
+.wulf-lp .wulf-dialog[open] .wulf-ticket {
+  animation: wulf-accent var(--wulf-accent) var(--wulf-ticketDelay) ease-out;
+}
+.wulf-lp :is(.wulf-dock, .wulf-panel) .wulf-button { position: relative; }
+.wulf-lp :is(.wulf-dock, .wulf-panel) .wulf-button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 18px 3px var(--wulf-border);
+  opacity: 0;
+  pointer-events: none;
+  animation: wulf-claim-pulse var(--wulf-pulse) ease-in-out infinite;
+}
+.wulf-lp .wulf-panel .wulf-button::after { animation-delay: var(--wulf-claimDelay); }
+.wulf-lp .wulf-dialog[open] .wulf-panel .wulf-button {
+  animation: wulf-accent var(--wulf-accent) var(--wulf-claimDelay) ease-out;
+}
+@keyframes wulf-fade-in { from { opacity: .25; } to { opacity: 1; } }
+@keyframes wulf-rise {
+  0% { transform: translateY(23px); }
+  68% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+@keyframes wulf-unfold {
+  0% { transform: translateY(12px) scale(.91); opacity: 0; }
+  78% { transform: translateY(0) scale(1.025); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes wulf-accent { 50% { transform: scale(1.035); } }
+@keyframes wulf-claim-pulse {
+  0%, 85%, 100% { transform: scale(1); opacity: 0; }
+  40% { transform: scale(1.025); opacity: .58; }
+}
+
+/* Stop painting the game only once the opaque backdrop has finished fading in.
+   The closing transition needs the game visible from its very first frame. */
+.wulf-lp[data-theme="design"]:has(.wulf-dialog[open]:not([data-closing])) .wulf-page {
+  visibility: hidden;
+  transition: visibility 0s var(--wulf-panelIn);
+}
+/* Nine-slice the 2x glows so corners stay round on narrower screens.
+   Border outsets paint outside the element without adding scrollable width. */
+.wulf-lp[data-theme="design"] .wulf-ticket {
+  box-shadow: none;
+  border-image: url("../img/design-ticket-glow.webp") 180 fill / 90px / 64px stretch;
+}
+.wulf-lp[data-theme="design"] :is(.wulf-dock, .wulf-panel) .wulf-button::after {
+  box-shadow: none;
+  border-image: url("../img/design-claim-glow.webp") 88 fill / 44px / 32px stretch;
+}
+
+/* Optional presentation for the campaign. Leave the centre lane clear. */
+/* Flatten the static light and sparkle layers once instead of repainting
+   full-screen gradients on every animation frame in software WebKit. */
+.wulf-lp[data-theme="bright"] .wulf-page {
+  background: #211029 url("../img/bright-wide.webp") center / 100% 100% no-repeat;
+}
+.wulf-lp[data-theme="bright"] .wulf-header {
+  text-shadow: 0 1px 0 #26033780;
+}
+.wulf-lp[data-theme="bright"] .wulf-header :is(.wulf-subtitle, .wulf-offer) { color: #fff; }
+.wulf-lp[data-theme="bright"] .wulf-footer { color: #bfb6cf; }
+.wulf-lp[data-theme="bright"][data-state] .wulf-page::before {
+  background: rgba(var(--wulf-night-rgb), .6);
+}
+.wulf-lp[data-theme="bright"][data-state] .wulf-header :is(.wulf-subtitle, .wulf-offer) { opacity: 0; }
+
+/* Keep the existing scenery behind the dialog, with just one visible footer. */
+.wulf-lp[data-theme="bright"]:has(.wulf-dialog[open]) :is(.wulf-content, .wulf-dock) {
+  visibility: hidden;
+}
+.wulf-lp[data-theme="bright"]:has(.wulf-dialog[open]) .wulf-page::before {
+  background: transparent;
+}
+.wulf-lp[data-theme="bright"]:has(.wulf-dialog[open]) .wulf-decor img {
+  opacity: .52;
+}
+.wulf-lp[data-theme="bright"] .wulf-dialog::before {
+  top: auto;
+  height: 130px;
+  background: linear-gradient(transparent, #170d26b3);
+}
+.wulf-lp[data-theme="bright"][data-state="claimed-ready"] .wulf-dock {
+  background: linear-gradient(transparent, #190e2a66 42%, #140e21e6);
+}
+@media (min-width: 768px) {
+  /* The desktop result occupies the same space as the scratch heading. */
+  .wulf-lp[data-theme="bright"][data-state="claimed-ready"][data-game="scratch"] .wulf-header .wulf-title {
+    visibility: hidden;
+  }
+}
+@media (max-width: 440px) {
+  .wulf-lp[data-theme="bright"]:has(.wulf-dialog[open]) .wulf-chip { left: 0; top: 0; }
+  .wulf-lp[data-theme="bright"]:has(.wulf-dialog[open]) .wulf-gold { right: 0; top: 0; }
+}
+
+.wulf-lp[data-theme="bright"] .wulf-button.wulf-spin {
+  position: relative;
+  color: #211023;
+  border-color: #ffe487;
+  background: linear-gradient(#f6d54a, #e9a81a 58%, #c86a00);
+  box-shadow: inset 0 2px 0 #fff7, 0 4px 0 #873c06;
+  --wulf-halo: url("../img/spin-glow.webp");
+}
+.wulf-lp[data-theme="bright"] a.wulf-button {
+  color: white;
+  border-color: #ffc0f7;
+  /* Retain the pink edge and darken the band behind the label. */
+  background: linear-gradient(transparent, #39075680 29%, #39075666 68%, transparent),
+    linear-gradient(#ffa5f0, #9318b2);
+  box-shadow: inset 0 2px 0 #fff6, 0 3px 0 #590c71;
+  --wulf-halo: url("../img/claim-glow.webp");
+}
+/* Keep the transparent halo margins outside the horizontal scroll area. */
+@media (max-width: 440px) {
+  .wulf-lp[data-theme="bright"] :is(.wulf-page, .wulf-overlay) { overflow-x: clip; }
+}
+.wulf-lp[data-theme="bright"] .wulf-button::before {
+  content: "";
+  position: absolute;
+  inset: -49px;
+  pointer-events: none;
+  background: var(--wulf-halo) center / 100% 100% no-repeat;
+}
+.wulf-lp[data-theme="bright"] .wulf-button:not(:disabled):hover { filter: brightness(1.035); }
+.wulf-lp .wulf-decor {
+  position: absolute;
+  inset: 0 0 80px;
+  pointer-events: none;
+  overflow: hidden;
+  --wulf-lane: min(22vw, 36vh, (100vw - 684px) / 2);
+}
+.wulf-lp .wulf-decor img {
+  position: absolute;
+  /* The exported shadow extends 30% past each side of the original artwork. */
+  scale: 1.6;
+  animation: wulf-float var(--wulf-float) ease-in-out infinite alternate;
+}
+.wulf-lp .wulf-decor .wulf-slot {
+  top: 10%; left: 9%; width: calc(.78 * var(--wulf-lane)); --tilt: -10deg;
+}
+.wulf-lp .wulf-decor .wulf-cards {
+  bottom: 10%; right: 9%; width: calc(.8 * var(--wulf-lane)); --tilt: 13deg;
+  animation-delay: calc(-.6 * var(--wulf-float));
+}
+.wulf-lp .wulf-decor .wulf-chip {
+  bottom: 8%; left: 17%; width: calc(.42 * var(--wulf-lane)); --tilt: -20deg;
+  animation-delay: calc(-.3 * var(--wulf-float));
+}
+.wulf-lp .wulf-decor .wulf-gold {
+  top: 12%; right: 18%; width: calc(.4 * var(--wulf-lane)); --tilt: 28deg;
+  animation-delay: calc(-.8 * var(--wulf-float));
+}
+.wulf-lp .wulf-decor .wulf-emerald {
+  top: 43%; right: 6%; width: calc(.24 * var(--wulf-lane)); --tilt: -23deg;
+}
+@keyframes wulf-float {
+  from { transform: translateY(-2.5%) rotate(var(--tilt)); }
+  to { transform: translateY(2.5%) rotate(calc(var(--tilt) + 7deg)); }
+}
+@media (max-width: 919px) {
+  .wulf-lp .wulf-decor .wulf-chip, .wulf-lp .wulf-decor .wulf-gold {
+    top: var(--wulf-top);
+    width: min(12vw, 52px);
+    bottom: auto;
+  }
+  .wulf-lp .wulf-decor .wulf-chip { left: 6%; }
+  .wulf-lp .wulf-decor .wulf-gold { right: 6%; }
+  .wulf-lp[data-theme="bright"] .wulf-page {
+    background-image: image-set(url("../img/bright-mobile.webp") 1x, url("../img/bright-mobile-2x.webp") 2x);
+  }
+}

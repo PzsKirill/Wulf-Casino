@@ -1,0 +1,114 @@
+.wulf-lp .wulf-wheel {
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  width: min(358 * var(--wulf-unit), 100%);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.wulf-lp .wulf-wheel > * { position: absolute; inset: 0; width: 100%; }
+.wulf-lp .wulf-wheel .wulf-rim { left: 5.29%; top: 6.13%; width: 89.42%; }
+.wulf-lp .wulf-wheel :is(.wulf-disc, .wulf-shade) { inset: 10.83%; width: 78.34%; }
+.wulf-lp .wulf-wheel .wulf-cap { left: 37.64%; top: 37.64%; width: 24.72%; }
+.wulf-lp .wulf-wheel .wulf-pointer { transform-origin: 50% 20%; left: 43.75%; top: 1.94%; width: 12.5%; }
+.wulf-lp .wulf-wheel .wulf-shade {
+  border-radius: 50%;
+  background: conic-gradient(transparent 22.5deg, rgba(var(--wulf-shade-rgb), .7) 22.5deg 337.5deg, transparent 337.5deg);
+}
+.wulf-lp .wulf-wheel .wulf-lights { left: 5.4%; top: 5.4%; width: 89.2%; }
+.wulf-lp .wulf-wheel .wulf-glints { left: 1.4%; top: 3.9%; width: 93.85%; }
+.wulf-lp .wulf-wheel .wulf-retry { left: 7.03%; top: 5.97%; width: 85.94%; }
+.wulf-lp .wulf-wheel .wulf-outline { left: 35.62%; top: 11.94%; width: 28.76%; }
+.wulf-lp .wulf-wheel .wulf-jackpot { left: 7.03%; top: 4.86%; width: 85.94%; }
+.wulf-lp .wulf-wheel > :not(.wulf-rim, .wulf-disc, .wulf-pointer, .wulf-cap) { opacity: 0; }
+.wulf-lp[data-state="playing"] .wulf-trails { opacity: 1; animation: wulf-whirl var(--wulf-trail) linear infinite; }
+.wulf-lp[data-state="playing"] :is(.wulf-glints, .wulf-lights) {
+  opacity: 1;
+  animation: wulf-flash var(--wulf-blink) ease-in-out infinite alternate;
+}
+.wulf-lp[data-state="retry"] :is(.wulf-more, .wulf-retry, .wulf-shade),
+.wulf-lp:is([data-state="won"], [data-state="claimed-ready"]) :is(.wulf-rays, .wulf-outline, .wulf-jackpot, .wulf-shade) {
+  opacity: 1;
+}
+.wulf-lp[data-state="won"] :is(.wulf-outline, .wulf-jackpot) {
+  filter: drop-shadow(0 0 4px var(--wulf-gold));
+  
+}
+.wulf-lp .wulf-spin {
+  margin-top: var(--wulf-gap);
+  width: min(291 * var(--wulf-unit), 100%);
+  min-height: calc(60 * var(--wulf-unit));
+  font-size: calc(20 * var(--wulf-unit));
+  line-height: 1.2;
+  border-radius: calc(12 * var(--wulf-unit));
+  background-color: var(--wulf-button, #A32DD6);
+  border-color: var(--wulf-border, #CA6BEF);
+  transition-property: transform;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.wulf-lp .wulf-spin:disabled { opacity: 1; }
+.wulf-lp[data-state="retry"] .wulf-spin { position: relative; z-index: 2; }
+@media (max-width: 767px) and (min-height: 761px) {
+  .wulf-lp[data-state="retry"] .wulf-spin { margin-top: 43px; }
+}
+@media (min-width: 768px) and (min-height: 761px) {
+  .wulf-lp[data-game="spin"] .wulf-game { margin-top: calc(36 * var(--wulf-unit)); }
+}
+@media (max-height: 707px) {
+  .wulf-lp .wulf-wheel { width: min(100%, 358px, max(240px, 100dvh - 350px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wulf-lp .wulf-wheel :is(.wulf-rays, .wulf-trails, .wulf-glints, .wulf-lights, .wulf-jackpot, .wulf-retry) {
+    display: none;
+  }
+}
+@keyframes wulf-whirl { to { transform: rotate(360deg); } }
+@keyframes wulf-flash { from { opacity: .46; } to { opacity: 1; } }
+
+.wulf-lp[data-idle]:not([data-loading]) .wulf-disc {
+  animation: wulf-sway var(--wulf-sway) ease-in-out infinite;
+}
+.wulf-lp[data-idle] .wulf-wheel .wulf-chase { opacity: 1; }
+.wulf-lp[data-idle] .wulf-chase i {
+  position: absolute;
+  width: 1.8%;
+  aspect-ratio: 1;
+  margin: -.9%;
+  border-radius: 50%;
+  background: #fffce0;
+  box-shadow: 0 0 4px 2px #fff3a9, 0 0 10px 4px #ffb526;
+  opacity: 0;
+  animation: wulf-chase var(--wulf-chase) linear infinite;
+}
+.wulf-lp[data-idle]:not([data-loading]) .wulf-wheel .wulf-sheen {
+  inset: 5.3%;
+  width: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 1;
+}
+.wulf-lp .wulf-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 39%, #fff4 48%, #fff1 51%, #fff5 54%, transparent 62%);
+  transform: translateX(-120%);
+}
+.wulf-lp[data-idle] .wulf-sheen::after {
+  animation: wulf-sweep var(--wulf-glint) ease-in-out infinite;
+}
+@keyframes wulf-chase {
+  0%, 50%, 100% { opacity: 1; }
+  19%, 44%, 69%, 94% { opacity: 0; }
+}
+@keyframes wulf-sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(2.4deg); }
+  75% { transform: rotate(-2.4deg); }
+}
+
+
+.wulf-lp .wulf-wheel :is(.wulf-shade, .wulf-outline, .wulf-more, .wulf-rays, .wulf-jackpot, .wulf-retry) {
+  transition: opacity var(--wulf-highlight) ease-out;
+}

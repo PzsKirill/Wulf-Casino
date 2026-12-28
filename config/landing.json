@@ -1,0 +1,134 @@
+{
+  "brand": "Wulf Casino",
+  "assets": {
+    "logo": "logo.webp",
+    "age": "age.webp",
+    "gc": "gc.webp",
+    "sc": "sc.webp",
+    "pack": "pack.webp",
+    "green": "green.webp",
+    "close": "close.webp",
+    "slot": "slot.webp",
+    "cards": "cards.webp",
+    "chip": "chip.webp",
+    "gold": "gold.webp",
+    "emerald": "emerald.webp"
+  },
+  "colors": {
+    "base": "#15121B",
+    "night": "#0F131A",
+    "shade": "#2F084D",
+    "glow": "#B93DEB",
+    "button": "#A32DD6",
+    "hover": "#8F26BC",
+    "border": "#CA6BEF",
+    "text": "#FFFFFF",
+    "secondary": "#D1D5DB",
+    "footer": "#6B7280",
+    "label": "#E4DCF0",
+    "ticket": "#0A1D12",
+    "green": "#4FDC70",
+    "badge": "#04AD37",
+    "amount": "#6EFA8E",
+    "gold": "#F6D54A"
+  },
+  "offers": {
+    "welcome": {
+      "gc": "500,000",
+      "sc": "50",
+      "price": "$25"
+    },
+    "joining": {
+      "gc": "200,000",
+      "sc": "3"
+    }
+  },
+  "copy": {
+    "gc": "GC",
+    "sc": "SC",
+    "pricePrefix": "for",
+    "bonus": "FREE",
+    "badge": "+ Free",
+    "joiningSuffix": "free",
+    "signup": "When you sign up",
+    "unlocked": "Welcome Pack unlocked!",
+    "claim": "Claim my Welcome Pack",
+    "close": "Close",
+    "notice": "NO PURCHASE NECESSARY",
+    "restriction": "Void where prohibited by law",
+    "terms": "See T&C's",
+    "age": "21+"
+  },
+  "spin": {
+    "title": "Spin the Wheel",
+    "subtitle": "Unlock your Welcome Pack",
+    "action": "Spin now",
+    "again": "Spin again",
+    "retry": "Nice! You got 1 more spin",
+    "spins": 2,
+    "durationMs": 3400
+  },
+  "scratch": {
+    "title": "Scratch & Reveal",
+    "subtitle": "Scratch 3 in a row to unlock your Welcome Pack",
+    "action": "Scratch here / Tap to reveal",
+    "retry": "Keep scratching...",
+    "result": "3 in a row! Welcome Pack unlocked",
+    "threshold": 0.5,
+    "cellThreshold": 0.5,
+    "hintMs": 3000
+  },
+  "links": {
+    "destination": "https://wulfcasino.com/en",
+    "terms": null
+  },
+  "tracking": {
+    "pixelId": null,
+    "trackerUrl": null,
+    "subidParameter": null,
+    "variantParameter": null,
+    "preview": {
+      "subidParameter": "subid",
+      "variantParameter": "lp_variant"
+    }
+  },
+  "motion": {
+    "reveal": 260,
+    "chase": 2400,
+    "glint": 4900,
+    "sway": 5200,
+    "foilShine": 4400,
+    "pulse": 2100,
+    "reducedTurn": 1000,
+    "tick": 118,
+    "highlight": 250,
+    "trail": 1050,
+    "blink": 280,
+    "flash": 400,
+    "burst": 2350,
+    "popupAfter": 1340,
+    "rowStep": 150,
+    "winStart": 230,
+    "coinJump": 330,
+    "shake": 330,
+    "restoreStep": 52,
+    "restore": 235,
+    "missHold": 850,
+    "foilFade": 230,
+    "flake": 440,
+    "sparkInterval": 26,
+    "reducedPause": 500,
+    "guideCycle": 1600,
+    "sparkle": 550,
+    "panelIn": 400,
+    "panelOut": 205,
+    "packDelay": 85,
+    "countDelay": 240,
+    "countUp": 800,
+    "ticketDelay": 760,
+    "claimDelay": 1060,
+    "accent": 360,
+    "float": 5600
+  },
+  "theme": "design"
+}
