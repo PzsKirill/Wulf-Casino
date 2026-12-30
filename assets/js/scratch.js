@@ -57,6 +57,8 @@ async function scratch() {
   face.drawImage(tiles, 240, 240, 160, 160, 414, 240, 160, 160);
   ctx.drawImage(foil, 0, 0);
   const full = coverage();
+  // Whole pixels keep pieces of the artwork aligned with their cells.
+  const at = i => Math.round((74 + i * 196) * size / 720);
   closed.remove();
   if (!reduced) {
     for (let i = 0; i < 9; i++) {
@@ -96,8 +98,9 @@ async function scratch() {
   // Overlay a cropped copy of the actual coin, underneath the remaining foil.
   const opened = new Set();
   function bounce(i) {
-    if (reduced || opened.has(i)) return;
+    if (opened.has(i)) return;
     opened.add(i);
+    if (reduced) return;
     const coin = document.createElement('canvas');
     coin.className = 'wulf-jump';
     coin.width = coin.height = 112;
@@ -114,17 +117,38 @@ async function scratch() {
     ], { duration: motion.coinJump, easing: 'ease-out' }).onfinish = () => coin.remove();
   }
 
-  function shakeRow() {
+  // Lift the remaining foil off one cell. Its neighbours stay covered.
+  function lift(i) {
+    const x = at(i % 3) - 7;
+    const y = at(Math.floor(i / 3)) - 7;
+    if (!reduced) {
+      const piece = document.createElement('canvas');
+      piece.width = piece.height = 174;
+      piece.getContext('2d').drawImage(canvas, x, y, 174, 174, 0, 0, 174, 174);
+      piece.style.cssText = 'left:' + x / size * 100 + '%;top:' + y / size * 100 +
+        '%;width:' + 174 / size * 100 + '%';
+      canvas.after(piece);
+      piece.animate([{ opacity: 1 }, { opacity: 0 }],
+        { duration: motion.foilFade, easing: 'ease-out' }).onfinish = () => piece.remove();
+    }
+    ctx.clearRect(x, y, 174, 174);
+    bounce(i);
+  }
+
+  function shakeOpened() {
     const row = document.createElement('canvas');
-    row.width = size;
-    row.height = 234;
-    row.getContext('2d').drawImage(symbols, 0, 0);
+    row.width = row.height = size;
+    const pen = row.getContext('2d');
+    for (const i of opened) {
+      const box = [at(i % 3) - 7, at(Math.floor(i / 3)) - 7, 174, 174];
+      pen.drawImage(symbols, ...box, ...box);
+      face.clearRect(...box);
+    }
     row.className = 'wulf-shake';
-    symbols.style.clipPath = 'inset(36% 0 0)';
     symbols.after(row);
     row.animate([0, -4, 4, -3, 2, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })),
       { duration: motion.shake }).onfinish = () => {
-      symbols.style.clipPath = '';
+      face.drawImage(row, 0, 0);
       row.remove();
     };
   }
@@ -132,9 +156,13 @@ async function scratch() {
   function restore() {
     const begin = performance.now();
     ctx.globalCompositeOperation = 'source-over';
-    canvas.style.opacity = '1';
+    // Grow the new foil over what is left, so covered cells are never exposed.
+    const rest = document.createElement('canvas');
+    rest.width = rest.height = size;
+    rest.getContext('2d').drawImage(canvas, 0, 0);
     function paint(now) {
       ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(rest, 0, 0);
       let progress;
       for (let i = 0; i < 9; i++) {
         const col = i % 3;
@@ -173,8 +201,6 @@ async function scratch() {
       item.style.transitionDelay = delay + 'ms';
       return item;
     };
-    // Whole pixels keep the joined pieces free of seams.
-    const at = i => Math.round((74 + i * 196) * size / 720);
     const dimmed = layer('wulf-matched');
     const lit = line.map((cell, i) => layer('wulf-match', motion.rowStep * i));
     const sparks = layer('wulf-stars', motion.rowStep * 2);
@@ -223,14 +249,16 @@ async function scratch() {
     active = null;
     cancelAnimationFrame(sampleFrame);
     sampleFrame = 0;
-    canvas.style.opacity = '0';
     if (attempt === 2) {
+      canvas.style.opacity = '0';
       if (line) lightDiagonal(line);
       finish();
       return;
     }
+    // Only the cells the player opened are shown. The rest keep their foil.
+    for (const i of opened) lift(i);
     state('miss');
-    if (!reduced) setTimeout(shakeRow, motion.foilFade);
+    if (!reduced) setTimeout(shakeOpened, motion.foilFade);
     setTimeout(restore, reduced ? motion.reducedPause : motion.missHold);
   }
 
@@ -280,18 +308,27 @@ async function scratch() {
     particles(x, y);
     active.x = x;
     active.y = y;
-    if (!sampleFrame) sampleFrame = requestAnimationFrame(() => {
-      sampleFrame = 0;
-      const left = coverage();
-      const cleared = left.cells.map((alpha, i) => 1 - alpha / full.cells[i]);
-      cleared.forEach((value, i) => { if (value >= .45) bounce(i); });
-      const open = line => line.every(i => cleared[i] >= game.cellThreshold);
-      // Both diagonals match on the winning card only.
-      const diagonal = attempt === 2 && [[0, 4, 8], [2, 4, 6]].find(open);
-      if (open([0, 1, 2])) reveal();
-      else if (diagonal) reveal(diagonal);
-      else if (1 - left.total / full.total >= game.threshold) reveal();
-    });
+    if (!sampleFrame) sampleFrame = requestAnimationFrame(check);
+  }
+
+  function check() {
+    sampleFrame = 0;
+    if (card.disabled) return;
+    const left = coverage();
+    const cleared = left.cells.map((alpha, i) => 1 - alpha / full.cells[i]);
+    cleared.forEach((value, i) => { if (value >= .45) bounce(i); });
+    const open = line => line.every(i => cleared[i] >= game.cellThreshold);
+    // Both diagonals match on the winning card only.
+    const diagonal = attempt === 2 && [[0, 4, 8], [2, 4, 6]].find(open);
+    if (open([0, 1, 2])) reveal();
+    else if (diagonal) reveal(diagonal);
+    else if (1 - left.total / full.total >= game.threshold) reveal();
+  }
+
+  // A tap opens the cell under the finger, never the whole card.
+  function tap(i) {
+    lift(i);
+    setTimeout(check, reduced ? 0 : motion.foilFade);
   }
 
   function down(event) {
@@ -308,17 +345,21 @@ async function scratch() {
   }
   function up(event) {
     if (active?.id !== event.pointerId) return;
-    if (!active.moved) reveal();
+    const { x, y, moved } = active;
     active = null;
+    if (moved || card.disabled) return;
+    const cell = value => value < at(1) - 7 ? 0 : value < at(2) - 7 ? 1 : 2;
+    tap(cell(y) * 3 + cell(x));
   }
   function cancel(event) {
     if (active?.id === event.pointerId) active = null;
   }
   function activate() {
-    if (!card.disabled) {
-      interact();
-      reveal();
-    }
+    if (card.disabled) return;
+    interact();
+    // The keyboard opens the cells in reading order.
+    const next = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(i => !opened.has(i));
+    if (next !== undefined) tap(next);
   }
   return { down, move, up, cancel, activate };
 }
