@@ -30,6 +30,9 @@ export async function setup() {
   const dialog = find('dialog');
   const dock = find('dock');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Show focus rings only while the visitor is using a keyboard.
+  addEventListener('keydown', () => { root.dataset.keys = ''; }, true);
+  addEventListener('pointerdown', () => { delete root.dataset.keys; }, true);
   const price = copy.sc + ' ' + copy.pricePrefix + ' ' + offers.welcome.price;
   for (const [key, ms] of Object.entries(motion)) root.style.setProperty('--wulf-' + key, ms + 'ms');
 

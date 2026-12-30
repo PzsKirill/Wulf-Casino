@@ -50,6 +50,8 @@
 .wulf-lp button:disabled { cursor: default; }
 .wulf-lp [hidden] { display: none !important; }
 .wulf-lp :focus-visible { outline: 3px solid var(--wulf-gold); outline-offset: 3px; }
+/* Mobile browsers also draw the ring when a script or dialog moves focus after a tap. */
+.wulf-lp:not([data-keys]) :focus { outline: none; }
 .wulf-lp :is(.wulf-wheel, .wulf-card) { transition: opacity var(--wulf-reveal, 260ms) ease-out; }
 .wulf-lp[data-loading] :is(.wulf-wheel, .wulf-card) { opacity: 0; }
 
