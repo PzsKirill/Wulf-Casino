@@ -83,7 +83,8 @@ async function scratch() {
     cell.style.transitionDelay = motion.rowStep * col + 'ms';
     card.append(cell);
   }
-  card.append(image('stars'), guide);
+  const stars = image('stars');
+  card.append(stars, guide);
   hintTimer = setTimeout(() => { guide.hidden = false; }, game.hintMs);
 
   function interact() {
@@ -161,7 +162,62 @@ async function scratch() {
     paint(begin);
   }
 
-  function reveal() {
+  // The artwork highlights the top row. Rebuild the same look for a diagonal
+  // from its pieces: lit cells come from row one, dimmed ones from the rest.
+  function lightDiagonal(line) {
+    const layer = (className, delay = 0) => {
+      const item = document.createElement('canvas');
+      item.width = item.height = size;
+      item.className = className;
+      item.style.clipPath = 'none';
+      item.style.transitionDelay = delay + 'ms';
+      return item;
+    };
+    // Whole pixels keep the joined pieces free of seams.
+    const at = i => Math.round((74 + i * 196) * size / 720);
+    const dimmed = layer('wulf-matched');
+    const lit = line.map((cell, i) => layer('wulf-match', motion.rowStep * i));
+    const sparks = layer('wulf-stars', motion.rowStep * 2);
+    card.querySelectorAll('.wulf-matched, .wulf-match, .wulf-stars').forEach(item => item.remove());
+    guide.before(dimmed, ...lit, sparks);
+    loaded(matched).then(() => {
+      const base = dimmed.getContext('2d');
+      for (let i = 0; i < 9; i++) {
+        if (line.includes(i)) continue;
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        // Row three starts with the same coin as every cell of row one.
+        const from = row ? [col, row] : [0, 2];
+        base.drawImage(matched, at(from[0]) - 2, at(from[1]) - 2, 164, 164,
+          at(col) - 2, at(row) - 2, 164, 164);
+      }
+      line.forEach((cell, i) => {
+        const pen = lit[i].getContext('2d');
+        const x = at(cell % 3) - 13;
+        const y = at(Math.floor(cell / 3)) - 13;
+        // The first cell has a full glow on the left, the last one on the right.
+        // Join them past the coin.
+        pen.drawImage(matched, at(0) - 13, at(0) - 13, 155, 186, x, y, 155, 186);
+        pen.drawImage(matched, at(2) + 142, at(0) - 13, 31, 186, x + 155, y, 31, 186);
+      });
+    });
+    loaded(stars).then(() => {
+      const pen = sparks.getContext('2d');
+      const edges = [52, 232, 416, 592];
+      for (const cell of line) {
+        const col = cell % 3;
+        const y = at(Math.floor(cell / 3)) - at(0);
+        const width = edges[col + 1] - edges[col];
+        pen.drawImage(stars, edges[col], 40, width, 210, edges[col], 40 + y, width, 210);
+        // Drop the links that join neighbours in the top row.
+        for (const x of [205, 380]) pen.clearRect(x, 125 + y, 55, 40);
+      }
+    });
+    // Commit the hidden state so the highlight still fades in.
+    getComputedStyle(sparks).opacity;
+  }
+
+  function reveal(line) {
     if (card.disabled) return;
     card.disabled = true;
     active = null;
@@ -169,6 +225,7 @@ async function scratch() {
     sampleFrame = 0;
     canvas.style.opacity = '0';
     if (attempt === 2) {
+      if (line) lightDiagonal(line);
       finish();
       return;
     }
@@ -228,8 +285,12 @@ async function scratch() {
       const left = coverage();
       const cleared = left.cells.map((alpha, i) => 1 - alpha / full.cells[i]);
       cleared.forEach((value, i) => { if (value >= .45) bounce(i); });
-      const row = cleared.slice(0, 3).every(value => value >= game.cellThreshold);
-      if (row || 1 - left.total / full.total >= game.threshold) reveal();
+      const open = line => line.every(i => cleared[i] >= game.cellThreshold);
+      // Both diagonals match on the winning card only.
+      const diagonal = attempt === 2 && [[0, 4, 8], [2, 4, 6]].find(open);
+      if (open([0, 1, 2])) reveal();
+      else if (diagonal) reveal(diagonal);
+      else if (1 - left.total / full.total >= game.threshold) reveal();
     });
   }
 
