@@ -8,18 +8,18 @@
   <title>{{title}} | {{brand}}</title>
   <base href="../">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/css/common.css">
-  <link rel="stylesheet" href="assets/css/{{variant}}.css">
-  <link rel="preload" href="config/landing.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/css/common.css?v={{version}}">
+  <link rel="stylesheet" href="assets/css/{{variant}}.css?v={{version}}">
+  <link rel="preload" href="config/landing.json?v={{version}}" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   {{preloads}}
-  <link rel="modulepreload" href="assets/js/common.js">
-  <link rel="modulepreload" href="assets/js/tracking.js">
-  <script type="module" src="assets/js/{{variant}}.js"></script>
+  <link rel="modulepreload" href="assets/js/common.js?v={{version}}">
+  <link rel="modulepreload" href="assets/js/tracking.js?v={{version}}">
+  <script type="module" src="assets/js/{{variant}}.js?v={{version}}"></script>
 </head>
 <body>
-  <main class="wulf-lp" style="{{palette}}" data-config="config/landing.json" data-game="{{variant}}" data-theme="{{theme}}" data-loading data-idle>
+  <main class="wulf-lp" style="{{palette}}" data-config="config/landing.json?v={{version}}" data-game="{{variant}}" data-theme="{{theme}}" data-loading data-idle>
     <script>{{early}}</script>
     <div class="wulf-page">
       <section class="wulf-content">

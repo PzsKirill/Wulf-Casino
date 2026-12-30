@@ -71,7 +71,7 @@
   "scratch": {
     "title": "Scratch & Reveal",
     "subtitle": "Scratch 3 in a row to unlock your Welcome Pack",
-    "action": "Scratch here / Tap to reveal",
+    "action": "Scratch here",
     "retry": "Keep scratching...",
     "result": "3 in a row! Welcome Pack unlocked",
     "threshold": 0.5,

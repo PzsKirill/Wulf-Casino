@@ -1,4 +1,4 @@
-import { createTracking } from './tracking.js';
+import { createTracking } from './tracking.js?v=2c48c48b28';
 
 function element(tag, name, text) {
   const node = document.createElement(tag);

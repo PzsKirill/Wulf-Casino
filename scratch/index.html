@@ -8,18 +8,18 @@
   <title>Scratch &amp; Reveal | Wulf Casino</title>
   <base href="../">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/css/common.css">
-  <link rel="stylesheet" href="assets/css/scratch.css">
-  <link rel="preload" href="config/landing.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/css/common.css?v=2c48c48b28">
+  <link rel="stylesheet" href="assets/css/scratch.css?v=2c48c48b28">
+  <link rel="preload" href="config/landing.json?v=2c48c48b28" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/closed.webp" as="image" fetchpriority="high">
-  <link rel="modulepreload" href="assets/js/common.js">
-  <link rel="modulepreload" href="assets/js/tracking.js">
-  <script type="module" src="assets/js/scratch.js"></script>
+  <link rel="modulepreload" href="assets/js/common.js?v=2c48c48b28">
+  <link rel="modulepreload" href="assets/js/tracking.js?v=2c48c48b28">
+  <script type="module" src="assets/js/scratch.js?v=2c48c48b28"></script>
 </head>
 <body>
-  <main class="wulf-lp" style="--wulf-base:#15121B;--wulf-base-rgb:21,18,27;--wulf-night:#0F131A;--wulf-night-rgb:15,19,26;--wulf-shade:#2F084D;--wulf-shade-rgb:47,8,77;--wulf-glow:#B93DEB;--wulf-glow-rgb:185,61,235;--wulf-button:#A32DD6;--wulf-button-rgb:163,45,214;--wulf-hover:#8F26BC;--wulf-hover-rgb:143,38,188;--wulf-border:#CA6BEF;--wulf-border-rgb:202,107,239;--wulf-text:#FFFFFF;--wulf-text-rgb:255,255,255;--wulf-secondary:#D1D5DB;--wulf-secondary-rgb:209,213,219;--wulf-footer:#6B7280;--wulf-footer-rgb:107,114,128;--wulf-label:#E4DCF0;--wulf-label-rgb:228,220,240;--wulf-ticket:#0A1D12;--wulf-ticket-rgb:10,29,18;--wulf-green:#4FDC70;--wulf-green-rgb:79,220,112;--wulf-badge:#04AD37;--wulf-badge-rgb:4,173,55;--wulf-amount:#6EFA8E;--wulf-amount-rgb:110,250,142;--wulf-gold:#F6D54A;--wulf-gold-rgb:246,213,74" data-config="config/landing.json" data-game="scratch" data-theme="design" data-loading data-idle>
+  <main class="wulf-lp" style="--wulf-base:#15121B;--wulf-base-rgb:21,18,27;--wulf-night:#0F131A;--wulf-night-rgb:15,19,26;--wulf-shade:#2F084D;--wulf-shade-rgb:47,8,77;--wulf-glow:#B93DEB;--wulf-glow-rgb:185,61,235;--wulf-button:#A32DD6;--wulf-button-rgb:163,45,214;--wulf-hover:#8F26BC;--wulf-hover-rgb:143,38,188;--wulf-border:#CA6BEF;--wulf-border-rgb:202,107,239;--wulf-text:#FFFFFF;--wulf-text-rgb:255,255,255;--wulf-secondary:#D1D5DB;--wulf-secondary-rgb:209,213,219;--wulf-footer:#6B7280;--wulf-footer-rgb:107,114,128;--wulf-label:#E4DCF0;--wulf-label-rgb:228,220,240;--wulf-ticket:#0A1D12;--wulf-ticket-rgb:10,29,18;--wulf-green:#4FDC70;--wulf-green-rgb:79,220,112;--wulf-badge:#04AD37;--wulf-badge-rgb:4,173,55;--wulf-amount:#6EFA8E;--wulf-amount-rgb:110,250,142;--wulf-gold:#F6D54A;--wulf-gold-rgb:246,213,74" data-config="config/landing.json?v=2c48c48b28" data-game="scratch" data-theme="design" data-loading data-idle>
     <script>// Included in the document so gestures can arrive before the module graph.
 (() => {
   const root = document.currentScript.parentElement;
@@ -69,11 +69,11 @@
         </header>
         <div class="wulf-game">
           <p class="wulf-status" role="status"></p>
-          <button type="button" class="wulf-card" aria-label="Scratch here / Tap to reveal">
+          <button type="button" class="wulf-card" aria-label="Scratch here">
             <canvas class="wulf-foil" width="640" height="640"></canvas>
             <img class="wulf-closed" src="assets/img/closed.webp" alt="" draggable="false" decoding="sync">
           </button>
-          <p class="wulf-tip">Scratch here / Tap to reveal</p>
+          <p class="wulf-tip">Scratch here</p>
         </div>
       </section>
       <div class="wulf-dock">

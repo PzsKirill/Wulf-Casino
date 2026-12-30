@@ -1,4 +1,4 @@
-import { setup, showError, loaded } from './common.js';
+import { setup, showError, loaded } from './common.js?v=2c48c48b28';
 
 async function scratch() {
   const { find, image, motion, game, state, start, finish, reduced, present } = await setup();
@@ -89,7 +89,9 @@ async function scratch() {
   card.append(stars, guide);
   hintTimer = setTimeout(() => { guide.hidden = false; }, game.hintMs);
 
+  let touched = false;
   function interact() {
+    touched = true;
     clearTimeout(hintTimer);
     guide.hidden = true;
     start();
@@ -182,6 +184,7 @@ async function scratch() {
       face.clearRect(0, 0, size, size);
       face.drawImage(tiles, 0, 0);
       opened.clear();
+      touched = false;
       attempt = 2;
       state('retry', game.retry);
       card.disabled = false;
@@ -325,31 +328,31 @@ async function scratch() {
     else if (1 - left.total / full.total >= game.threshold) reveal();
   }
 
-  // A tap opens the cell under the finger, never the whole card.
-  function tap(i) {
-    lift(i);
-    setTimeout(check, reduced ? 0 : motion.foilFade);
-  }
-
   function down(event) {
     if (active || card.disabled) return;
-    interact();
     active = { ...point(event), id: event.pointerId, moved: false };
   }
   function move(event) {
     if (active?.id !== event.pointerId) return;
     const pos = point(event);
-    if (!active.moved && Math.hypot(pos.x - active.x, pos.y - active.y) < 10) return;
-    active.moved = true;
+    if (!active.moved) {
+      // Ignore the jitter of a tap or click. Only a real stroke scratches.
+      const slack = 12 * size / canvas.getBoundingClientRect().width;
+      if (card.disabled || Math.hypot(pos.x - active.x, pos.y - active.y) < slack) return;
+      active.moved = true;
+      interact();
+    }
     erase(pos);
   }
   function up(event) {
     if (active?.id !== event.pointerId) return;
-    const { x, y, moved } = active;
+    const { moved } = active;
     active = null;
-    if (moved || card.disabled) return;
-    const cell = value => value < at(1) - 7 ? 0 : value < at(2) - 7 ? 1 : 2;
-    tap(cell(y) * 3 + cell(x));
+    // A tap opens nothing. Show how to scratch instead.
+    if (!moved && !touched && !card.disabled) {
+      clearTimeout(hintTimer);
+      guide.hidden = false;
+    }
   }
   function cancel(event) {
     if (active?.id === event.pointerId) active = null;
@@ -357,9 +360,11 @@ async function scratch() {
   function activate() {
     if (card.disabled) return;
     interact();
-    // The keyboard opens the cells in reading order.
+    // Keyboard only: open the cells one by one in reading order.
     const next = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(i => !opened.has(i));
-    if (next !== undefined) tap(next);
+    if (next === undefined) return;
+    lift(next);
+    setTimeout(check, reduced ? 0 : motion.foilFade);
   }
   return { down, move, up, cancel, activate };
 }

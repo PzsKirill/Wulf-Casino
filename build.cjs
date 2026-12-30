@@ -1,9 +1,20 @@
 // Generate both first screens from the same JSON used by the game modules.
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+// Browsers may keep old files for a while after a release. A version in every
+// address makes the page, its modules and its config change together.
+const scripts = ['common', 'spin', 'scratch', 'tracking'].map(name => `assets/js/${name}.js`);
+const styles = ['common', 'spin', 'scratch'].map(name => `assets/css/${name}.css`);
+const imports = /(from '\.\/\w+\.js)(?:\?v=\w+)?'/g;
+const version = () => crypto.createHash('sha256')
+  .update([...scripts, ...styles, 'config/landing.json']
+    .map(file => read(file).replace(imports, "$1'")).join('\n'))
+  .digest('hex').slice(0, 10);
 
 function render(variant) {
   const cfg = JSON.parse(read('config/landing.json'));
@@ -27,7 +38,7 @@ function render(variant) {
   ] : [['closed']];
   const action = escape(game.action);
   const fields = {
-    variant, theme: cfg.theme === 'bright' ? 'bright' : 'design', early: read('early.js'), palette: escape(palette),
+    variant, version: version(), theme: cfg.theme === 'bright' ? 'bright' : 'design', early: read('early.js'), palette: escape(palette),
     brand: escape(cfg.brand), title: escape(game.title), subtitle: escape(game.subtitle),
     logo: img('logo', cfg.brand), age: img('age', copy.age),
     notice: escape(copy.notice), restriction: escape(copy.restriction),
@@ -47,6 +58,11 @@ function render(variant) {
 }
 
 if (require.main === module) {
+  for (const file of scripts) {
+    const source = read(file);
+    const stamped = source.replace(imports, `$1?v=${version()}'`);
+    if (stamped !== source) fs.writeFileSync(path.join(__dirname, file), stamped);
+  }
   for (const game of ['spin', 'scratch']) {
     fs.writeFileSync(path.join(__dirname, game, 'index.html'), render(game));
     // Public preview of the bright theme on hosts where ?theme= is disabled.

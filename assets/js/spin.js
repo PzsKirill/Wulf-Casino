@@ -1,4 +1,4 @@
-import { setup, showError } from './common.js';
+import { setup, showError } from './common.js?v=2c48c48b28';
 
 // One angular timeline drives both the disc and the pointer. The Hermite
 // segments share their end velocities, including the entry to the last wedge.
